@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy UI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">صيدلية | Pharmacy</div>
+      <nav>
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="inventory">Inventory</button>
+        <button class="nav-btn" data-section="sales">Sales</button>
+        <button class="nav-btn" data-section="suppliers">Suppliers</button>
+        <button class="nav-btn" data-section="customers">Customers</button>
+        <button class="nav-btn" data-section="reports">Reports</button>
+        <button class="nav-btn" data-section="settings">Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <label class="switch">
+          <input type="checkbox" id="themeToggle">
+          <span class="slider"></span>
+        </label>
+        <span class="muted">Dark mode</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="content-header">
+        <div>
+          <div class="title">Pharmacy Operations</div>
+          <div class="subtitle">Simple UI mock to manage daily tasks</div>
+        </div>
+        <div class="header-actions">
+          <button class="pill primary">New Sale</button>
+          <button class="pill">Add Item</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="grid stats">
+          <div class="card stat">
+            <div class="label">Items in stock</div>
+            <div class="value" id="statInventory">0</div>
+          </div>
+          <div class="card stat">
+            <div class="label">Low stock</div>
+            <div class="value" id="statLowStock">0</div>
+          </div>
+          <div class="card stat">
+            <div class="label">Today sales</div>
+            <div class="value" id="statSales">0</div>
+          </div>
+          <div class="card stat">
+            <div class="label">Pending orders</div>
+            <div class="value" id="statOrders">0</div>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Alerts</div>
+              <div class="muted">Expiring soon & stock</div>
+            </div>
+            <div id="alertsList" class="list"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent sales</div>
+            </div>
+            <div id="recentSales" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="inventory" class="section">
+        <div class="section-header">
+          <div>
+            <div class="title">Inventory</div>
+            <div class="subtitle">Track quantities, batches, and expiry</div>
+          </div>
+          <div class="actions-inline">
+            <input id="inventorySearch" class="input" placeholder="Search by name or code">
+            <button id="addInventoryBtn" class="pill primary">Add item</button>
+          </div>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Code</th>
+                <th>Batch</th>
+                <th>Expires</th>
+                <th>Qty</th>
+                <th>Cost</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sales" class="section">
+        <div class="section-header">
+          <div class="title">Sales</div>
+          <div class="subtitle">Daily register and receipts</div>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="salesTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="suppliers" class="section">
+        <div class="section-header">
+          <div class="title">Suppliers</div>
+          <div class="subtitle">Orders and contacts</div>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Next delivery</th>
+              </tr>
+            </thead>
+            <tbody id="suppliersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="customers" class="section">
+        <div class="section-header">
+          <div class="title">Customers</div>
+          <div class="subtitle">Prescriptions and loyalty</div>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Notes</th>
+                <th>Last visit</th>
+              </tr>
+            </thead>
+            <tbody id="customersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reports" class="section">
+        <div class="section-header">
+          <div class="title">Reports</div>
+          <div class="subtitle">Quick KPIs snapshot</div>
+        </div>
+        <div class="grid three">
+          <div class="card kpi">
+            <div class="label">Gross margin</div>
+            <div class="value" id="kpiMargin">0%</div>
+            <div class="muted">Target &gt; 28%</div>
+          </div>
+          <div class="card kpi">
+            <div class="label">Sell-through</div>
+            <div class="value" id="kpiTurnover">0 days</div>
+            <div class="muted">Inventory turns estimate</div>
+          </div>
+          <div class="card kpi">
+            <div class="label">Returns</div>
+            <div class="value" id="kpiReturns">0%</div>
+            <div class="muted">Damaged/expired</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="section">
+        <div class="section-header">
+          <div class="title">Settings</div>
+          <div class="subtitle">Simple toggles for the mock</div>
+        </div>
+        <div class="card list">
+          <label class="row">
+            <div>
+              <div>Require phone on sale</div>
+              <div class="muted">Useful for loyalty tracking</div>
+            </div>
+            <input type="checkbox" checked>
+          </label>
+          <label class="row">
+            <div>
+              <div>Show expiry warnings</div>
+              <div class="muted">Notify on dashboard</div>
+            </div>
+            <input type="checkbox" checked>
+          </label>
+          <label class="row">
+            <div>
+              <div>Enable returns</div>
+              <div class="muted">Allow refund & stock put-back</div>
+            </div>
+            <input type="checkbox">
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="title">Add inventory item</div>
+        <button id="closeModal" class="icon-btn">×</button>
+      </div>
+      <form id="itemForm">
+        <div class="form-grid">
+          <label>Name <input name="name" required></label>
+          <label>Code <input name="code" required></label>
+          <label>Batch <input name="batch" required></label>
+          <label>Expires <input name="expires" type="date" required></label>
+          <label>Quantity <input name="qty" type="number" min="0" required></label>
+          <label>Cost <input name="cost" type="number" min="0" step="0.01" required></label>
+          <label>Price <input name="price" type="number" min="0" step="0.01" required></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelModal" class="pill">Cancel</button>
+          <button type="submit" class="pill primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
